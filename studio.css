@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #111514;
+  color: #f4f5ef;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  margin: 0;
+}
+header,
+main {
+  width: min(1100px, 93%);
+  margin: auto;
+}
+header,
+.logo,
+.title,
+.row,
+.tabs,
+.center,
+.sliders {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  border-bottom: 1px solid #303735;
+  padding: 21px 0;
+  color: #bde576;
+  font-size: 13px;
+}
+.logo {
+  color: white;
+  font-weight: 750;
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+.title {
+  margin: 32px 0 6px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+p,
+small,
+label,
+footer {
+  color: #b1bcb6;
+  font-size: 14px;
+}
+#notice {
+  position: sticky;
+  top: 0;
+  background: #111514;
+  z-index: 2;
+  padding: 8px 0 12px;
+  margin-bottom: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.stack,
+section {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+section {
+  border-radius: 22px;
+  padding: 24px;
+  background: #1c2220;
+  border: 1px solid #323936;
+}
+button,
+.file,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #414a46;
+  background: #29312e;
+  border-radius: 11px;
+  padding: 11px 15px;
+  max-width: 100%;
+}
+button,
+.file,
+summary,
+select {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+button:hover,
+.file:hover {
+  filter: brightness(1.2);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+input:not([type="file"]),
+textarea {
+  width: 100%;
+  background: #121715;
+  color: white;
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+}
+input[type="range"] {
+  padding: 0;
+  accent-color: #cefa6a;
+}
+.file {
+  position: relative;
+  overflow: hidden;
+}
+.file input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 2px solid white;
+}
+summary {
+  color: #c9dfb6;
+}
+details p,
+section p {
+  font-size: 13px;
+  margin-top: 9px;
+}
+.tabs {
+  padding: 4px;
+  border-radius: 14px;
+  background: #121715;
+  gap: 3px;
+}
+.tabs button,
+.center button,
+.sliders label {
+  flex: 1;
+}
+.tabs button {
+  border: 0;
+  background: transparent;
+  color: #b1bcb6;
+}
+.tabs .active {
+  color: white;
+  background: #333d38;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: #cdf968;
+  margin-top: -10px;
+}
+#script {
+  padding: 8px;
+  max-width: 48%;
+}
+.card {
+  background: #111614;
+  border-radius: 15px;
+  text-align: center;
+  padding: 30px 16px 20px;
+}
+.card .row button {
+  font-size: 26px;
+  padding: 0;
+  width: 41px;
+  height: 44px;
+}
+strong {
+  font-size: clamp(38px, 6vw, 72px);
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+.primary,
+.red {
+  background: #d4fb69;
+  color: #152108;
+  border-color: transparent;
+}
+.red {
+  background: #ff927c;
+  color: #29140f;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 88px;
+  margin: 24px auto;
+}
+.bottom button {
+  font-size: 12px;
+  padding: 8px;
+}
+output,
+a {
+  color: #d4fb69;
+}
+output {
+  float: right;
+}
+footer {
+  padding: 32px 0;
+}
+#coverage:empty {
+  display: none;
+}
+#codes {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 16px;
+  }
+  .title {
+    margin-top: 18px;
+  }
+  .title button {
+    padding: 10px;
+  }
+  .card {
+    padding: 18px 10px;
+  }
+  canvas {
+    margin: 12px auto;
+    height: 64px;
+  }
+  .center button {
+    padding: 12px 6px;
+  }
+  header {
+    padding: 13px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  #notice {
+    font-size: 13px;
+  }
+  header span {
+    font-size: 12px;
+  }
+}
+
+#add:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+#add input {
+  margin: 0;
+  min-width: 0;
+}
+#add button {
+  flex-shrink: 0;
+}
