@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jibberish • Voice studio</title>
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#d4fb69" />
+          <path
+            d="M7 16v5m5-10v14m6-19v24m6-18v12m5-10v6"
+            stroke="#161a16"
+            stroke-width="3"
+            stroke-linecap="round"
+          /></svg
+        >Jibberish
+      </div>
+      <span>● &nbsp; Local session</span>
+    </header>
+    <main>
+      <div class="title">
+        <h1>Voice studio</h1>
+        <button id="load">↑ &nbsp; Import voice</button>
+      </div>
+      <p id="notice" role="status">
+        Record “move”, “out” and “now” to try your first line. Audio stays in
+        this browser.
+      </p>
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2>01 &nbsp; Record</h2>
+            <label class="file"
+              >Load audio<input id="file" type="file" accept="audio/*"
+            /></label>
+          </div>
+          <div class="tabs">
+            <button id="words">Words</button><button id="sounds">Sounds</button>
+          </div>
+          <form id="add">
+            <input
+              id="custom"
+              placeholder="Add a name or word"
+              aria-label="Custom word"
+              maxlength="32"
+              required
+              pattern="[A-Za-z]+"
+            /><button>+ Add</button>
+          </form>
+          <div class="row">
+            <label for="script" id="progress"></label
+            ><select id="script" aria-label="Recording prompt"></select>
+          </div>
+          <progress id="bar"></progress>
+          <div class="card">
+            <div class="row">
+              <button id="prev" aria-label="Previous prompt">‹</button
+              ><strong id="prompt"></strong
+              ><button id="next" aria-label="Next prompt">›</button>
+            </div>
+            <p id="hint"></p>
+            <canvas width="920" height="126" id="wave"></canvas>
+            <div class="center">
+              <button id="record" class="red">● &nbsp; Record</button
+              ><button id="review">▷ &nbsp; Replay</button>
+            </div>
+          </div>
+          <div class="row bottom">
+            <small id="saved"></small><button id="clear">Clear takes</button>
+          </div>
+        </section>
+        <div class="stack">
+          <section>
+            <h2>02 &nbsp; Train</h2>
+            <label
+              >Voice name<input id="name" maxlength="42" value="Scout"
+            /></label>
+            <details>
+              <summary>Accent &amp; pronunciation</summary>
+              <p>
+                Use the sound codes from Record → Sounds. A rule overrides a
+                whole word and needs the listed sounds recorded. Try a
+                non-rhotic “car” with a long open vowel.
+              </p>
+              <textarea
+                id="rules"
+                placeholder="car = K AA&#10;mate = M AY T"
+                aria-label="Pronunciation rules"
+              ></textarea
+              ><small id="codes"></small>
+            </details>
+            <button id="train" class="primary">Train voice</button>
+            <small id="stats"
+              >Uses recorded words and sounds. Partial voices can say fewer
+              lines.</small
+            >
+          </section>
+          <section>
+            <h2>03 &nbsp; Listen &amp; export</h2>
+            <textarea id="text" aria-label="Speak this line">
+Move out now!</textarea>
+            <div class="sliders">
+              <label
+                >Pitch <output id="pval">0</output
+                ><input type="range" min="-8" max="8" value="0" id="pitch"
+              /></label>
+              <label
+                >Rate <output id="sval">1×</output
+                ><input type="range" min="70" max="140" value="100" id="speed"
+              /></label>
+            </div>
+            <small id="coverage"></small>
+            <div class="center">
+              <button class="primary" id="play">▷ &nbsp; Speak</button
+              ><button id="export">↓ &nbsp; Voice JSON</button>
+            </div>
+            <p>
+              Exports contain recognizable audio. Only share voices you have
+              permission to distribute.
+            </p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        Jibberish &nbsp; / &nbsp; Unit selection experiment &nbsp; · &nbsp;
+        <a href="https://github.com/NoahWright87/jibberish"
+          >Runtime &amp; docs ↗</a
+        >
+      </footer>
+      <input type="file" id="json" accept=".json" hidden />
+    </main>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>
