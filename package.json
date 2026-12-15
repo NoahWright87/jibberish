@@ -1,0 +1,19 @@
+{
+  "name": "@noahwright87/jibberish",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "BSD-2-Clause",
+  "exports": {
+    ".": {
+      "types": "./runtime/index.d.ts",
+      "default": "./runtime/index.js"
+    }
+  },
+  "files": [
+    "runtime"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.js"
+  }
+}

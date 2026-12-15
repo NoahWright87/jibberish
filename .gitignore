@@ -1,0 +1,6 @@
+node_modules/
+*.voice.json
+*.bin
+*.wav
+*.webm
+*.tgz
